@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - EcoBrew Scent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f0e6;
+      color: #4b2e22;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      background: #28180f;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #e6d5c3;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #563725;
+      color: #ffffff;
+    }
+
+    .nav-link.admin-btn {
+      border: 1px solid #c89f7d;
+      color: #f7f0e6;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 38px;
+      margin-bottom: 12px;
+      color: #28180f;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 40px;
+      color: #6e4736;
+    }
+
+    .product-showcase-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .product-horizontal-card {
+      display: flex;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(40, 24, 15, 0.08);
+      align-items: stretch;
+    }
+
+    .product-image-left {
+      flex: 1;
+      min-width: 300px;
+      max-width: 420px;
+      background: #3e2723;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-image-left img {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info-right {
+      flex: 1.5;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .product-tag {
+      display: inline-block;
+      background: #f7f0e6;
+      color: #563725;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 6px 15px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+
+    .product-info-right h3 {
+      font-size: 34px;
+      color: #28180f;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .product-info-right p {
+      font-size: 20px;
+      color: #5c3d2e;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .product-price-tag {
+      font-size: 28px;
+      font-weight: bold;
+      color: #563725;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      cursor: pointer;
+      font-size: 17px;
+      border-radius: 30px;
+      padding: 14px 32px;
+      transition: 0.3s;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      background: #563725;
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #3d2518;
+    }
+
+    footer {
+      background: #28180f;
+      color: #e6d5c3;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #28180f;
+        padding: 15px 0;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .product-horizontal-card {
+        flex-direction: column;
+      }
+
+      .product-image-left {
+        max-width: 100%;
+      }
+
+      .product-info-right {
+        padding: 24px;
+      }
+
+      .product-info-right h3 {
+        font-size: 28px;
+      }
+
+      .product-info-right p {
+        font-size: 18px;
+      }
+
+      .product-price-tag {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">EcoBrew Scent.</a>
+      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      <nav id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="product.html" class="nav-link active">Product</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="howto.html" class="nav-link">How to Use</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link admin-btn">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-subtitle">Pilih varian aroma kopi favorit untuk menemani aktivitas Anda.</p>
+
+    <div id="product-list" class="product-showcase-list">
+      <div class="product-horizontal-card">
+        <div class="product-image-left">
+          <img src="ecobrew.jpg" alt="EcoBrew Scent" onerror="this.src='https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'">
+        </div>
+        <div class="product-info-right">
+          <span class="product-tag">100% Natural Coffee</span>
+          <h3>EcoBrew Scent</h3>
+          <p>Pengharum ruangan aroma kopi. Cocok untuk di dalam ruangan ataupun di luar ruangan.</p>
+          <div class="product-price-tag">Rp. 8.000</div>
+          <div>
+            <a href="contact.html?order=EcoBrew%20Scent" class="btn-primary">Pesan Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; EcoBrew Scent. Natural Coffee Room Freshener. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const nav = document.getElementById("nav-menu");
+      if (nav) nav.classList.toggle("show");
+    }
+
+    // Sinkronkan dengan produk dari Admin Dashboard jika tersedia di localStorage
+    document.addEventListener("DOMContentLoaded", () => {
+      const saved = JSON.parse(localStorage.getItem("cf_products"));
+      if (!saved || saved.length === 0) return;
+
+      const listEl = document.getElementById("product-list");
+      const fallbackImg = "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80";
+      listEl.innerHTML = saved.map(item => {
+        const imgSrc = item.image || "ecobrew.jpg";
+        return `
+          <div class="product-horizontal-card">
+            <div class="product-image-left">
+              <img src="${imgSrc}" alt="${item.name}" onerror="this.src='${fallbackImg}'">
+            </div>
+            <div class="product-info-right">
+              <span class="product-tag">100% Natural Coffee</span>
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+              <div class="product-price-tag">Rp. ${Number(item.price).toLocaleString("id-ID")}</div>
+              <div>
+                <a href="contact.html?order=${encodeURIComponent(item.name)}" class="btn-primary">Pesan Sekarang</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    });
+  </script>
+</body>
+</html>

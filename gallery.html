@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - EcoBrew Scent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f0e6;
+      color: #4b2e22;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      background: #28180f;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #e6d5c3;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #563725;
+      color: #ffffff;
+    }
+
+    .nav-link.admin-btn {
+      border: 1px solid #c89f7d;
+      color: #f7f0e6;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #28180f;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      margin-bottom: 35px;
+      color: #6e4736;
+    }
+
+    /* 2 kolom x 3 baris */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .gallery-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(40, 24, 15, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(40, 24, 15, 0.14);
+    }
+
+    .gallery-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 14px;
+      background-color: #e6d5c3;
+    }
+
+    footer {
+      background: #28180f;
+      color: #e6d5c3;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #28180f;
+        padding: 15px 0;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">EcoBrew Scent.</a>
+      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      <nav id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="product.html" class="nav-link">Product</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="howto.html" class="nav-link">How to Use</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link admin-btn">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Gallery</h2>
+    <p class="section-subtitle">Inspirasi penempatan EcoBrew Scent. di berbagai sudut ruangan Anda.</p>
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <img src="mobil.jpg" alt="EcoBrew Scent di Interior Mobil" class="gallery-img">
+        <p>Gantung di spion tengah mobil untuk perjalanan bebas bau apek.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="meja kerja.jpg" alt="EcoBrew Scent di Meja Kerja" class="gallery-img">
+        <p>Meningkatkan fokus dan suasana hati saat bekerja atau belajar.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="kamar.jpg" alt="EcoBrew Scent di Kamar Tidur" class="gallery-img">
+        <p>Memberikan efek relaksasi hangat sebelum beristirahat.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="lemari.jpg" alt="EcoBrew Scent di Lemari Pakaian" class="gallery-img">
+        <p>Menjaga pakaian tetap segar dan bebas dari kelembapan.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="kipas.jpg" alt="EcoBrew Scent di Kipas Angin" class="gallery-img">
+        <p>Biji kopi pilihan diletakkan khusus untuk aroma maksimal.</p>
+      </div>
+      <div class="gallery-card">
+        <img src="gift.jpg" alt="EcoBrew Scent Gift Hampers" class="gallery-img">
+        <p>Cocok sebagai hadiah spesial untuk pecinta kopi.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; EcoBrew Scent. Natural Coffee Room Freshener. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

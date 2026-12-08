@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Use - EcoBrew Scent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f0e6;
+      color: #4b2e22;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      background: #28180f;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #e6d5c3;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #563725;
+      color: #ffffff;
+    }
+
+    .nav-link.admin-btn {
+      border: 1px solid #c89f7d;
+      color: #f7f0e6;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 10px;
+      color: #28180f;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 17px;
+      margin-bottom: 30px;
+      color: #6e4736;
+    }
+
+    .single-guide-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .single-guide-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 40px 35px;
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 6px 22px rgba(40, 24, 15, 0.1);
+    }
+
+    .guide-badge {
+      display: inline-block;
+      background: #f7f0e6;
+      color: #563725;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .single-guide-card h3 {
+      font-size: 28px;
+      color: #28180f;
+      margin-bottom: 14px;
+    }
+
+    .guide-main-text {
+      font-size: 18px;
+      color: #4b2e22;
+      margin-bottom: 18px;
+    }
+
+    .guide-extra-text {
+      font-size: 15px;
+      color: #6e4736;
+      margin-bottom: 24px;
+    }
+
+    .guide-note-box {
+      background: #fdfaf7;
+      border-left: 4px solid #563725;
+      border-radius: 10px;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 14px;
+      color: #4b2e22;
+    }
+
+    .guide-note-box strong {
+      display: block;
+      color: #28180f;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      background: #28180f;
+      color: #e6d5c3;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #28180f;
+        padding: 15px 0;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .single-guide-card {
+        padding: 28px 20px;
+      }
+
+      .single-guide-card h3 {
+        font-size: 24px;
+      }
+
+      .guide-main-text {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">EcoBrew Scent.</a>
+      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      <nav id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="product.html" class="nav-link">Product</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="howto.html" class="nav-link active">How to Use</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link admin-btn">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">How to Use</h2>
+    <p class="section-subtitle">Praktis tanpa ribet — cukup taruh dan letakkan di area pilihan Anda.</p>
+
+    <div class="single-guide-wrapper">
+      <div class="single-guide-card">
+        <span class="guide-badge">Simple &amp; Practical</span>
+        <h3>Cukup Taruh dan Letakkan</h3>
+        <p class="guide-main-text">
+          Tidak perlu menyalakan listrik, menyemprot berulang kali, atau merakit alat tambahan. Cukup <strong>taruh dan letakkan</strong> EcoBrew Scent. di meja kerja, sudut ruangan, rak, lemari, maupun area semi-terbuka di luar ruangan.
+        </p>
+        <p class="guide-extra-text">
+          Aroma alami kopi akan menyebar secara perlahan dan lembut membantu menciptakan suasana lebih segar, nyaman, dan menenangkan. Untuk hasil terbaik, letakkan di area dengan sirkulasi udara yang baik dan jauhkan dari genangan air langsung.
+        </p>
+        <div class="guide-note-box">
+          <strong>Tips Tambahan</strong>
+          Jika aroma mulai terasa berkurang setelah beberapa waktu, pindahkan posisinya ke titik yang lebih dekat dengan aliran udara atau goyangkan ringan agar kesegarannya kembali terasa.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; EcoBrew Scent. Natural Coffee Room Freshener. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

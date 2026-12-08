@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - EcoBrew Scent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f0e6;
+      color: #4b2e22;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      background: #28180f;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #e6d5c3;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #563725;
+      color: #ffffff;
+    }
+
+    .nav-link.admin-btn {
+      border: 1px solid #c89f7d;
+      color: #f7f0e6;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #28180f;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      margin-bottom: 35px;
+      color: #6e4736;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .contact-info p {
+      margin: 12px 0;
+    }
+
+    .card-form {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(40, 24, 15, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbb8a9;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #fdfaf7;
+    }
+
+    .btn-primary {
+      cursor: pointer;
+      font-size: 15px;
+      border-radius: 30px;
+      padding: 12px 26px;
+      transition: 0.3s;
+      font-weight: bold;
+      background: #563725;
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #3d2518;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      color: #1e8449;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    footer {
+      background: #28180f;
+      color: #e6d5c3;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #28180f;
+        padding: 15px 0;
+      }
+
+      nav.show {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">EcoBrew Scent.</a>
+      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      <nav id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="product.html" class="nav-link">Product</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="howto.html" class="nav-link">How to Use</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+        <a href="admin.html" class="nav-link admin-btn">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">Punya pertanyaan atau ingin memesan dalam jumlah grosir? Hubungi kami.</p>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Informasi Kontak</h3>
+        <p><strong>📞 WhatsApp:</strong> +6288214499372</p>
+        <p><strong>🕒 Jam Operasional:</strong> Senin – Jumat (09.00 – 17.00 WIB)</p>
+      </div>
+
+      <form id="contact-form" class="card-form">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="contact-name" required placeholder="Masukkan nama Anda">
+        </div>
+        <div class="form-group">
+          <label>Email / No. WhatsApp</label>
+          <input type="text" id="contact-email" required placeholder="Contoh: nama@email.com">
+        </div>
+        <div class="form-group">
+          <label>Pesan</label>
+          <textarea id="contact-message" rows="4" required placeholder="Tulis pesan atau pesanan Anda..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Kirim Pesan</button>
+        <p id="contact-status" class="status-msg"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 EcoBrew Scent. Natural Coffee Room Freshener. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

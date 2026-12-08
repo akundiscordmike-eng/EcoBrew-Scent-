@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - EcoBrew Scent</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f0e6;
+      color: #4b2e22;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      background: #28180f;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #e6d5c3;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #563725;
+      color: #ffffff;
+    }
+
+    .nav-link.admin-btn {
+      border: 1px solid #c89f7d;
+      color: #f7f0e6;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    button, .btn-primary, .btn-danger {
+      cursor: pointer;
+      font-size: 15px;
+      border-radius: 30px;
+      padding: 12px 26px;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: #563725;
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #3d2518;
+    }
+
+    .btn-danger {
+      background: #a93226;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      font-size: 13px;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbb8a9;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #fdfaf7;
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      color: #c0392b;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .login-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(40, 24, 15, 0.08);
+      max-width: 420px;
+      margin: 30px auto;
+      text-align: center;
+    }
+
+    .credential-info {
+      background: #f7f0e6;
+      padding: 8px;
+      border-radius: 8px;
+      margin: 12px 0 20px;
+      color: #4b2e22;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .admin-stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .stat-box {
+      background: #28180f;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .admin-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(40, 24, 15, 0.08);
+    }
+
+    .admin-list-item {
+      border-bottom: 1px solid #eee;
+      padding: 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    footer {
+      background: #28180f;
+      color: #e6d5c3;
+      text-align: center;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #28180f;
+        padding: 15px 0;
+      }
+
+      nav.show {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">EcoBrew Scent.</a>
+      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      <nav id="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="product.html" class="nav-link">Product</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="howto.html" class="nav-link">How to Use</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="admin.html" class="nav-link admin-btn active">Admin Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="admin-login-box" class="login-card">
+      <h2>Admin Login</h2>
+      <p class="hint-text">Masukkan kredensial khusus administrator untuk mengelola website.</p>
+      <div class="credential-info">
+        <small><strong>Default Login:</strong> Username: <code>admin</code> | Password: <code>ecobrewscent123</code></small>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="admin-user" required placeholder="Username admin">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="admin-pass" required placeholder="Password admin">
+        </div>
+        <button type="submit" class="btn-primary full-width">Masuk Dashboard</button>
+        <p id="login-error" class="error-msg"></p>
+      </form>
+    </div>
+
+    <div id="admin-panel" style="display: none;">
+      <div class="admin-header">
+        <h2>Admin Dashboard - EcoBrew Scent.</h2>
+        <button class="btn-danger" onclick="logoutAdmin()">Logout</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-box">
+          <h3 id="total-products-count">0</h3>
+          <p>Total Produk</p>
+        </div>
+        <div class="stat-box">
+          <h3 id="total-messages-count">0</h3>
+          <p>Pesan Masuk</p>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h3>Tambah Produk Baru</h3>
+          <form id="add-product-form">
+            <div class="form-group">
+              <label>Nama Produk</label>
+              <input type="text" id="prod-name" required placeholder="Contoh: Gayo Espresso Pouch">
+            </div>
+            <div class="form-group">
+              <label>Harga (Rp)</label>
+              <input type="number" id="prod-price" required placeholder="Contoh: 35000">
+            </div>
+            <div class="form-group">
+              <label>Deskripsi Singkat</label>
+              <textarea id="prod-desc" rows="2" required placeholder="Deskripsi aroma dan ukuran..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">+ Tambah Produk</button>
+          </form>
+
+          <h3 style="margin-top: 25px;">Daftar Produk Aktif</h3>
+          <div id="admin-product-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Pesan Pelanggan (Contact Form)</h3>
+          <div id="admin-message-list" class="admin-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; EcoBrew Scent. Natural Coffee Room Freshener. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
